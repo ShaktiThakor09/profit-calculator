@@ -1,0 +1,75 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Order Profit Calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw 5vw;background:#f5f7fa;color:#183349;font:16px system-ui;max-width:1240px}header,footer,h2,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-1px}small,p,summary{font-size:14px;color:#536879;line-height:1.6}header small{color:#14765e;white-space:nowrap}button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:none;background:transparent;font-weight:650;padding:12px 18px;border-radius:30px}nav,section{background:white;border:1px solid #e1e6eb;box-shadow:0 8px 24px #20354b0c;border-radius:22px;padding:7px;margin:14px 0 22px}nav button{flex:1}button.active{background:#203c51;color:white}section{padding:clamp(16px,3vw,34px)}h2{justify-content:flex-start;margin:0 0 22px;font-size:21px}i{background:#233e52;color:white;border-radius:50%;font:600 15px/32px system-ui;text-align:center;width:32px}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:18px}label{font-weight:600;font-size:15px}input,select{display:block;width:100%;min-width:0;background:white;font-size:17px;padding:14px;border:1px solid #93a6b7;border-radius:14px;margin-top:8px}input:focus,select:focus{outline:2px solid coral}input:disabled{background:#eef2f5}footer{flex-wrap:wrap}footer b{color:#617589;font-size:14px}#next{background:#e85328;color:white;box-shadow:0 6px 16px #f7694033}#steps{display:flex;gap:8px}#steps span{flex:1;text-align:center;padding:12px 0;border-top:5px solid #dce4eb;font-size:14px;font-weight:600}#steps .on{border-color:coral}.line{padding:12px 0;border-bottom:1px solid #e5ebef}.hero{background:#fff1ea;border-radius:15px;padding:18px;flex-wrap:wrap}.hero strong{font-size:26px}#error{color:#b63119}details{margin-top:18px}[hidden]{display:none!important}@media(max-width:600px){button{padding:11px 8px;font-size:14px}nav{gap:0}header{flex-wrap:wrap}h1{margin-bottom:0}#steps span{font-size:12px}}
+body{padding:16px 3vw}section{padding:20px;margin:0 0 14px}main{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}article{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px}input,select{padding:10px;font-size:16px;margin-top:5px}h2{margin-bottom:14px}p{margin-bottom:0}#summary{position:sticky;top:10px}#reset{margin-top:16px;background:#eef3f6;width:100%}.line{font-size:14px;flex-wrap:wrap}strong{overflow-wrap:anywhere}main>*{min-width:0}@media(max-width:870px){main{display:block}#summary{position:static}body{padding-bottom:85px}#live{position:fixed;bottom:0;left:0;right:0;padding:15px;background:#203c51;color:white;text-align:center;font-weight:bold}}@media(min-width:871px){#live{display:none}}@media(max-width:550px){select{padding:8px 3px}label:has(select),label:has(#amount){grid-column:span 2}section{padding:14px}}html{background:radial-gradient(ellipse at 0 0,#ebe5ff,transparent 52%),radial-gradient(ellipse at 100% 25%,#ddf7f7,transparent 50%),#f6f7fd;min-height:100%}
+body{background:none;color:#202341;font-family:Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}header{margin:12px 0 24px}h1{display:flex;align-items:center;gap:13px;margin:0;font-weight:750}header svg{background:linear-gradient(135deg,#8964ff,#4930c9);padding:9px;border-radius:14px;box-shadow:0 6px 16px #5934cd33}header small{background:#ecfff9;border:1px solid #aceadc;padding:5px 13px;border-radius:24px;font-weight:600;font-size:13px}
+nav,section{border:1px solid #e1e4f1;box-shadow:0 8px 26px #2624580a;border-radius:19px}nav{gap:6px;margin-bottom:18px}nav button{border-radius:13px;transition:background .2s}nav button:nth-child(1){--brand:#a41b79}nav button:nth-child(2){--brand:#2459d7}nav button:nth-child(3){--brand:#ba5100}nav button:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--brand)}nav button.active{background:var(--brand);box-shadow:0 3px 8px #18113320}nav button.active:before{background:white}nav button:hover:not(.active){background:#f1efff}
+section{padding:24px}h2{font-size:19px;letter-spacing:-.4px;margin-bottom:19px}i{background:#ede8ff;color:#6438d5;border-radius:10px}section+section i{background:#d4f7f3;color:#00736b}article{gap:15px 18px}label{color:#404467}input,select{border-radius:10px;border-color:#d9dcec;background:#fafbff;color:#1d2045;padding:11px;font-weight:500}input:focus,select:focus{outline:2px solid #8055ed;background:white}#amount,#base{background:#f8f5ff;border-color:#c8b6fc}p,summary{font-size:13px}#notice{color:#006e66;background:#e9faf7;padding:8px 12px;border-radius:9px}
+#summary{overflow:hidden}#summary h2:before{content:"";width:9px;height:9px;background:#0eb792;box-shadow:0 0 0 4px #ddfaf2;border-radius:50%}
+.hero{background:repeating-radial-gradient(circle at 110% -50%,transparent 0 15px,#ffffff12 16px 17px),linear-gradient(120deg,#342077,#6941d9);color:white;display:grid;gap:9px;padding:22px;border:0;grid-template-columns:100%}.hero strong{font-size:clamp(26px,3vw,39px);letter-spacing:-1px;color:#82ffdc!important}.hero.negative strong{color:#ffbabb!important}.hero.price strong{color:white!important}.hero small{color:#e8deff}.line:not(.hero):before{content:"";border-radius:3px;background:var(--dot);width:9px;height:9px}.line:not(.hero) strong{margin-left:auto}.strip{height:9px;display:flex;overflow:hidden;border-radius:10px;gap:2px;margin:18px 0 5px}.strip span{background:var(--dot)}#reset{color:#5831c9;background:#f1edff;border-radius:11px}#reset:hover{background:#e2d9ff}summary{color:#5934cd;font-weight:bold}#live{background:#342077;z-index:5}
+@media(max-width:600px){section{padding:16px}header{margin:6px 0 14px}header small{margin-left:54px;padding:1px 9px}article{gap:13px 10px}nav button{font-size:13px;padding:12px 2px}nav button:before{margin-right:4px}h1{gap:9px}label{font-size:13px}select{font-size:15px}body{padding-bottom:95px}}
+</style><div id=live></div>
+<header><h1><svg width="44" height="44" style="box-sizing:border-box" viewBox="0 0 26 26" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l7-7 5 4 8-8M17 3h6v6"/><path stroke="#87ffdf" d="M5 22v-3m8 3v-6m8 6V13"/></svg>Order profit calculator</h1><small>● Works offline</small></header>
+<nav id=markets><button>Meesho</button><button>Flipkart</button><button>Amazon</button></nav>
+<main><div>
+<section><h2><i>1</i>Your product</h2><article>
+<label>Base price / purchase cost (₹)<input id=base type=number placeholder="Enter cost"></label>
+<label>Purchase GST<select id=inc><option>Included in base price</option><option>Extra on base price</option></select></label>
+<label>Product GST (%)<input id=gst type=number value=0 list=rates><datalist id=rates><option>0<option>5<option>12<option>18<option>28</datalist></label>
+<label>Packaging per shipment (₹)<input id=pack type=number placeholder=0></label>
+<label>Calculate<select id=mode><option>Profit from selling price</option><option>Price for target profit</option></select></label>
+<label><span id=promptText>Selling price incl. GST (₹)</span><input id=amount type=number placeholder="Enter amount"></label>
+<label>Purchase GST credit<select id=credit><option>No credit</option><option>Full credit</option></select></label>
+<label>Ads & misc. (% of price)<input id=ads type=number placeholder=0></label></article>
+<p>Enter the final customer price after discounts. Blank optional costs count as zero.</p></section>
+<section><h2><i>2</i>Returns & platform fees</h2><article>
+<label>RTO rate (%)<input type=number id=rate placeholder=0></label>
+<label>Extra cost per RTO (₹)<input type=number id=loss placeholder=0></label>
+<label>Shipping per shipment (₹)<input type=number id=ship placeholder=0></label>
+<label>Commission (% of price)<input type=number id=fee placeholder=0></label>
+</article><p id=notice></p><p>RTO means return to origin. Enter only extra return charges or damage here. Packaging and forward shipping are already counted on every shipment.</p></section>
+</div><section id=summary><h2><span id=title></span></h2><div id=result aria-live=polite></div>
+<details><summary>How is profit calculated?</summary><p>Profit per delivered order equals the selling price less output GST, effective purchase cost, packaging, shipping, RTO allowance, commission and ads. Purchase and sale use the same GST rate. Full credit removes purchase GST from cost.</p><p>Returned stock is assumed reusable. RTO allowance = (packaging + shipping + extra return cost) × RTO rate ÷ (1 − RTO rate), using the rate as a fraction. Commission and ads apply to the GST-inclusive selling price. Enter effective fees including any applicable fee taxes. Target prices round up to the next paise.</p></details><button id=reset>Reset all</button></section></main>
+<script>
+const el=id=>document.getElementById(id),v=id=>Number(el(id).value),tabs=[...document.querySelectorAll('nav button')],fees=[[0,0],['',''],['','']];
+let step=0,m=0;
+const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR'});
+function calc(){
+let g=v('gst')/100,r=v('rate')/100,b=v('base'),a=v('amount'),p=v('pack'),s=m?v('ship'):0,c=m?v('fee')/100:0,d=v('ads')/100;
+let cost=el('inc').selectedIndex?b*(1+g):b;
+if(el('credit').selectedIndex)cost/=1+g;
+let extra=(s+p+v('loss'))*r/(1-r),fixed=cost+p+s+extra,k=1/(1+g)-c-d,target=el('mode').selectedIndex;
+if(target&&k<=0)return 'Reduce fees or ads. They leave no revenue after GST.';
+let price=target?Math.ceil((fixed+a)/k*100-1e-8)/100:a,profit=price*k-fixed;
+if(!Number.isFinite(profit))return 'Check amounts.';
+let rows=[['Selling price incl. GST',price],['Profit per delivered order',profit],['GST on sale',price*g/(1+g)],['Effective purchase cost',cost],['Packaging',p],['Shipping',s],['RTO allowance',extra],['Commission',price*c],['Ads & misc.',price*d]];
+if(!target)[rows[0],rows[1]]=[rows[1],rows[0]];
+el('title').textContent=tabs[m].textContent+' estimate';
+const colors=['#6639d7',target?(profit<0?'#db3451':'#04aa88'):'#7354df','#ff9b38','#617bf6','#b778ed','#02a9c9','#f35a82','#deab20','#7293a8'];
+const margin=price>0?(profit/price*100).toFixed(1)+'% margin on selling price':'';
+let parts=rows.slice(2).map((row,i)=>[row[1],colors[i+2]]);parts.push([profit,'#04aa88']);
+let bar='<div class="strip">'+parts.filter(([x])=>x>0).map(([x,color])=>'<span style="flex:'+x+';--dot:'+color+'"></span>').join('')+'</div>';
+el('result').innerHTML='<div class="line hero '+(target?'price':profit<0?'negative':'')+'">'+rows[0][0]+'<strong>'+money(rows[0][1])+'</strong><small>'+margin+'</small></div>'+bar+rows.slice(1).map(([name,x],i)=>'<div class="line" style="--dot:'+colors[i+1]+'">'+name+'<strong style="color:'+(x<0?'#bd2246':'#202341')+'">'+money(x)+'</strong></div>').join('');
+}
+function show(){
+tabs.forEach((x,i)=>x.className=i===m?'active':'');
+el('title').textContent=tabs[m].textContent+' estimate';
+el('notice').textContent=m?'Enter shipping and commission for '+tabs[m].textContent+'.':'Meesho shipping and commission are fixed at ₹0.';
+let msg='';
+for(const x of document.querySelectorAll('input')){
+if(x.validity.badInput||+x.value<0||(['gst','fee','ads'].includes(x.id)&&+x.value>100)||x.id==='rate'&&+x.value>=100){msg=x.id==='rate'?'RTO must be 0% to under 100%.':'Check '+x.parentNode.textContent.trim();break}}
+if(!msg)msg=!el('base').value?'Enter your base price':!el('amount').value?'Enter '+el('promptText').textContent:calc();
+if(msg)el('result').innerHTML='<div class="line hero price">'+(el('mode').selectedIndex?'Selling price incl. GST':'Profit per delivered order')+'<strong>₹ —</strong><small></small></div><p>Fill in your order details to see the cost breakdown here.</p>';
+if(msg)el('result').querySelector('small').textContent=msg;
+el('live').textContent=msg||document.querySelector('.hero').firstChild.textContent+'  '+document.querySelector('.hero strong').textContent;
+}
+tabs.forEach((t,i)=>t.onclick=()=>{fees[m]=['ship','fee'].map(id=>el(id).value);m=i;['ship','fee'].forEach((id,j)=>{el(id).disabled=!m;el(id).value=m?fees[m][j]:0});show()});
+el('mode').onchange=()=>{el('amount').value='';el('promptText').textContent=el('mode').selectedIndex?'Target profit per delivery (₹)' :'Selling price incl. GST (₹)';show()};
+document.addEventListener('input',show);
+document.addEventListener('change',show);
+el('reset').onclick=()=>{if(confirm('Reset all amounts and fees?')){
+document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);
+document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);
+fees[1]=['',''];fees[2]=['',''];el('mode').onchange();tabs[0].click();scrollTo(0,0)}};
+document.querySelectorAll('input').forEach(x=>{x.step='any';x.min=0});tabs[0].click()
+</script></html>
